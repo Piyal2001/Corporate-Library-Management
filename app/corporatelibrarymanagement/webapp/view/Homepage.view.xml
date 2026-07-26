@@ -1,0 +1,80 @@
+<mvc:View
+    controllerName="com.namespace.libm.corporatelibrarymanagement.controller.Homepage"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:fb="sap.ui.comp.filterbar"
+    displayBlock="true">
+
+    <Page title="Corporate Library Management" id="page">
+        <content>
+            <!-- Interactive Search / Filter Bar -->
+            <VBox class="sapUiSmallMargin">
+                <SearchField 
+                    id="searchField" 
+                    width="100%" 
+                    placeholder="Search books by title or status..." 
+                    search=".onSearch"/>
+            </VBox>
+
+            <!-- Books Table bound to /Books OData Entity -->
+            <Table 
+                id="booksTable"
+                items="{/Books}"
+                growing="true"
+                growingThreshold="10">
+                
+                <headerToolbar>
+                    <OverflowToolbar>
+                        <Title text="Library Catalog" level="H2"/>
+                        <ToolbarSpacer/>
+                        <Button text="Refresh" icon="sap-icon://refresh" press=".onRefresh"/>
+                    </OverflowToolbar>
+                </headerToolbar>
+
+                <columns>
+                    <Column><Text text="Title"/></Column>
+                    <Column><Text text="Status"/></Column>
+                    <Column><Text text="Due Date"/></Column>
+                    <Column><Text text="Assigned To"/></Column>
+                    <Column><Text text="Actions"/></Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <!-- Book Title -->
+                            <ObjectIdentifier title="{title}"/>
+
+                            <!-- Status Badge with Interactive Color Coding -->
+                            <ObjectStatus 
+                                text="{status}" 
+                                state="{= ${status} === 'Available' ? 'Success' : 'Warning' }"/>
+
+                            <!-- Due Date -->
+                            <Text text="{dueDate}"/>
+
+                            <!-- Assigned Employee -->
+                            <Text text="{assignedTo}"/>
+
+                            <!-- Interactive Action Buttons -->
+                            <HBox>
+                                <Button 
+                                    text="Borrow" 
+                                    type="Emphasized" 
+                                    class="sapUiTinyMarginEnd"
+                                    enabled="{= ${status} === 'Available' }"
+                                    press=".onBorrowPress"/>
+                                <Button 
+                                    text="Return" 
+                                    type="Transparent"
+                                    enabled="{= ${status} === 'Borrowed' }"
+                                    press=".onReturnPress"/>
+                            </HBox>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>

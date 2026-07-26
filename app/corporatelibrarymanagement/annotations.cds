@@ -1,0 +1,1 @@
+using mylibrary as service from '../../srv/service';

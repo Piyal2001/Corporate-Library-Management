@@ -1,0 +1,77 @@
+###Add new book
+POST http://localhost:4004/myodata/Books
+Content-Type: application/json
+
+{
+    "title": "Learning SAP CAPM Architecture",
+    "status": "Available",
+    "dueDate": null,
+    "assignedTo": null
+}
+### TRANSACTION WORKFLOW: BORROW ACTION PIPELINE
+POST http://localhost:4004/myodata/Borrow
+Content-Type: application/json
+
+{
+    "bookID": "c3c5aed5-ee38-4808-ab34-509c232a3306",
+    "EmployeeID": "captain.marvel@avengers.com",
+    "title": "Learning SAP CAPM Architecture"
+}
+
+### TRANSACTION WORKFLOW: RETURN BOOK ACTION PIPELINE
+POST http://localhost:4004/myodata/ReturnBook
+Content-Type: application/json
+
+{
+    "bookID": "8d6c28cd-122e-4acb-b0d1-b4f572db714a",
+    "EmployeeID": "employee.test@company.com"
+}
+
+### Add another new book
+POST http://localhost:4004/myodata/Books
+Content-Type: application/json
+
+{
+    "title": "Let us C",
+    "status": "Available",
+    "dueDate": null,
+    "assignedTo": null
+}
+
+### TRANSACTION WORKFLOW: BORROW ACTION PIPELINE
+POST http://localhost:4004/myodata/Borrow
+Content-Type: application/json
+
+{
+    "bookID": "00095a21-b80a-4556-8087-892ac9a5a3d5",
+    "EmployeeID": "tony.stark@avengers.com",
+    "title": "Let us C"
+}
+
+### TRANSACTION WORKFLOW: RETURN BOOK ACTION PIPELINE
+POST http://localhost:4004/myodata/ReturnBook
+Content-Type: application/json
+
+{
+    "bookID": "8ee0c1f7-c79f-4ee8-b090-9c2812d57e05",
+    "EmployeeID": "tony.stark@avengers.com"
+}
+### GET all books
+GET http://localhost:4004/myodata/Books
+
+### Delete a book by id
+DELETE http://localhost:4004/myodata/Books('8ee0c1f7-c79f-4ee8-b090-9c2812d57e05')
+
+### Delete another book by id
+DELETE http://localhost:4004/myodata/Books('19fbf15d-7901-4339-8fa1-d60511023a56')
+
+### Add another book
+POST http://localhost:4004/myodata/Books
+Content-Type: application/json
+
+{
+    "title": "SAP world- the new world",
+    "status": "Available",
+    "dueDate": null,
+    "assignedTo": null
+}

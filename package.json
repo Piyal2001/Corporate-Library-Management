@@ -1,0 +1,16 @@
+{
+  "name": "Corporate_Library_Management",
+  "version": "1.0.0",
+  "devDependencies": {
+    "@cap-js/sqlite": "^2.4",
+    "@sap-ux/eslint-plugin-fiori-tools": "^10.7.13",
+    "@ui5/cli": "^4.0.58",
+    "cds-plugin-ui5": "^0.17.0"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch-corporatelibrarymanagement": "cds watch --open com.namespace.libm.corporatelibrarymanagement/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "watch-view": "cds watch --open corporatelibrarymanagement.view/index.html?sap-ui-xx-viewCache=false --livereload false"
+  },
+  "private": true
+}
